@@ -14,5 +14,6 @@ Hard constraints:
 8. Money keeps its meaning: green = in, red = out/short, amber = credit/over.
 9. Existing tests must keep passing. Update tests only when markup legitimately changed, and keep their intent.
 10. After each prompt run: npm run check (lint, format, tests, sw-version, build). Fix everything before finishing. If you change files cached by the service worker, run the sw version check and bump as the repo requires.
+11. Emojis come from src/components/emoji.jsx (`<Emoji name="pump" />`, one glyph per idea; `emojiFor("nav.shifts")` for destination keys). Keep them decorative (no `label` unless the glyph is the only carrier of meaning), keep them out of the locale dictionaries, and do not put them in the tab bar. The one decorative animation allowed is Celebrate.jsx (the sent-for-review card); everything else still animates to explain a state change.
 
 Workflow for every screen: (a) read the screen and its test files, (b) list every button, link, card and row that is not clickable or has no hover/pressed/focus state, (c) implement the redesign, (d) make every visible control either work or be removed, (e) run npm run check, (f) summarize what changed in 5 bullets.

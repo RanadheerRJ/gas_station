@@ -179,7 +179,7 @@ describe("the running shift screen", () => {
     await mountRun();
     const primary = container.querySelectorAll(".sticky-cta .cta");
     expect(primary).toHaveLength(1);
-    expect(primary[0].textContent.trim()).toBe("Close shift");
+    expect(primary[0].textContent.trim()).toContain("Close shift");
     await click(primary[0]);
     expect(container.querySelector('[data-testid="close"]')).toBeTruthy();
   });

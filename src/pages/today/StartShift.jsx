@@ -222,7 +222,7 @@ export default function StartShift() {
         {pumps.length === 0 ? (
           <Card>
             <EmptyState
-              icon={PumpIcon}
+              emoji="pump"
               headline={t("shifts.noPumps")}
               actionLabel={profile.role === "owner" ? t("setup.goSetup") : undefined}
               actionTo={profile.role === "owner" ? "/setup" : undefined}
@@ -360,6 +360,7 @@ export default function StartShift() {
                   ? t("shifts.starting")
                   : tn(picked.length, "shifts.startOnOne", "shifts.startOn")
               }
+              ctaEmoji="play"
               disabled={picked.length === 0}
               onCta={start}
               busy={busy}

@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { Emoji } from "./emoji.jsx";
 
 /**
  * The checkout bar: "View cart · 3 items" for a fuel station.
@@ -15,7 +16,9 @@ import { Link } from "react-router-dom";
  * and `hint` are the left-hand figures (the hint is where a disabled bar
  * says what is missing). `secondary` is an optional compact action —
  * Approve / Send-back pairs — rendered left of the pill. `busy` swaps the
- * label for a spinner and blocks further presses.
+ * label for a spinner and blocks further presses. `ctaEmoji` adds the
+ * action's glyph after the label, decorative and hidden from assistive tech
+ * so the pill's name stays the words.
  *
  * Performance & robustness:
  * - Memoized: avoids re-rendering on unrelated parent updates (e.g. form typing).
@@ -29,6 +32,7 @@ function StickyCta({
   hint,
   liveSummary = false,
   ctaLabel,
+  ctaEmoji,
   onCta,
   ctaTo,
   disabled = false,
@@ -52,14 +56,17 @@ function StickyCta({
     [onCta, blocked]
   );
 
+  // The glyph rides along only while the label does: a busy pill shows the
+  // spinner instead, so it never shows both.
   const pill = useMemo(
     () => (
       <>
         {busy && <span className="spinner" aria-hidden="true" />}
         {ctaLabel}
+        {ctaEmoji && !busy && <Emoji name={ctaEmoji} className="cta__emoji" />}
       </>
     ),
-    [busy, ctaLabel]
+    [busy, ctaLabel, ctaEmoji]
   );
 
   const action = useMemo(() => {

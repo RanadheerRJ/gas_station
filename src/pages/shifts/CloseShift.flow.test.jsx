@@ -154,9 +154,17 @@ function readingInput(label) {
   );
 }
 
+/** The pill trails a decorative emoji (aria-hidden), so match on the words. */
+function labelText(button) {
+  return button.textContent
+    .trim()
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]+\s*$/u, "")
+    .trim();
+}
+
 function buttonByText(text) {
   return [...container.querySelectorAll("button")].find(
-    (button) => button.textContent.trim() === text
+    (button) => labelText(button) === text
   );
 }
 

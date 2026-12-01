@@ -48,6 +48,13 @@ This document describes the systematic refactoring applied to every UI component
 - **motion.jsx** caches `prefersReducedMotion` with `MediaQuery` listener (no repeated `matchMedia`), `usePrefersReducedMotion` hook for reactive usage, `useCountUp` pauses when `document.hidden` (saves battery), `durationToken` fallback safe, `NumberRoll` memoizes display.
 - **ui.jsx** (`Panel`, `Field`, `Stat`, `Notice`, `ActionBar`, `Segmented`) all memoized, `Notice` supports `role=alert` and dismissible, `Field` has `aria-label` for required, `Stat` memoizes tone class.
 
+### Emoji layer & the celebration
+
+- **emoji.jsx** — one glyph per idea (`EMOJI`), resolved by name or by navigation label key (`emojiFor`, `NAV_EMOJI`), rendered by the memoized `<Emoji>` span. Decorative by default (`aria-hidden`), so no heading is read as "pump emoji"; pass `label` to make it a `role="img"` with a spoken name. Pictograms are language-independent and deliberately live outside the locale dictionaries. Where it appears: the greeting (`👋` in `ScreenHeader`), the quick-action and service tile squares, section headings, `Notice` (`NOTICE_EMOJI` by kind), `EmptyState` (`emoji` prop instead of `icon`), `StatusTag` markers, the checkout pill (`StickyCta` `ctaEmoji`), `Login`, the connection and install banners.
+- **Celebrate.jsx** — the one decorative motion in the app: a party emoji that pops in and floats, with a one-shot CSS confetti burst (per-piece drift/delay/spin as custom properties, computed once on mount). The burst unmounts itself after `duration`; nothing loops on a screen left open. Used on the Today screen's "sent for review" card.
+- **styles/emoji.css** (imported after motion.css) — emoji sizing by placement, the `wave`/`pop`/`float`/`pop-float`/`wiggle`/`pulse` variants, confetti keyframes, the active tab's landing bounce, hover lift for cards and tiles (via the `translate` property, so the content-settle animation's `transform` fill never wins), the CTA sheen on hover, the step-progress dot pop, and the station scene's drifting clouds and blinking pump displays. Timings are tokens (`--ease-spring`, `--duration-pop`, `--duration-wave`, `--duration-float`, `--duration-confetti`, `--sheen`). Everything is switched off under `prefers-reduced-motion`.
+- The tab bar keeps its SVG glyphs: emojis are the warm register, navigation stays crisp.
+
 ### New Utilities
 
 - **`src/lib/hooks.js`** — `useDebouncedValue`, `useThrottledCallback`, `useStableCallback`, `usePrevious`, `useIsMounted`, `useInView` (IntersectionObserver), `useMediaQuery`, `useIdleCallback`, `useBusyGuard`.

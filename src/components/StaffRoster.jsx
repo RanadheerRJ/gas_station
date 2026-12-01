@@ -5,7 +5,6 @@ import ListRow from "./ListRow.jsx";
 import ResetPinPanel from "./ResetPinPanel.jsx";
 import Sheet from "./Sheet.jsx";
 import Skeleton from "./Skeleton.jsx";
-import { PeopleIcon } from "./icons.jsx";
 import { formatStamp } from "../lib/format.js";
 import { useLanguage } from "../state/LanguageContext.jsx";
 
@@ -46,7 +45,7 @@ export default function StaffRoster({
       {loading ? (
         <Skeleton shape="row" count={3} />
       ) : staff.length === 0 ? (
-        <EmptyState icon={PeopleIcon} headline={emptyHeadline} />
+        <EmptyState emoji="people" headline={emptyHeadline} />
       ) : (
         <>
           <input

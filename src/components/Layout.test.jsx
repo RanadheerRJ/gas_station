@@ -448,7 +448,11 @@ describe("the station switcher", () => {
     expect(container.querySelector(".appbar__title").getAttribute("aria-label")).toBe(
       "PÉTRAV"
     );
-    expect(container.querySelector(".screen-head h1").textContent).toBe("Hello, Owner!");
+    // The greeting leads with a decorative wave (aria-hidden); the words are
+    // what name the user, so they are what is checked.
+    expect(container.querySelector(".screen-head h1").textContent).toContain(
+      "Hello, Owner!"
+    );
     expect(container.querySelector(".appbar__sub").textContent).toBe("Station One");
   });
 
@@ -529,7 +533,7 @@ describe("the role-home service launcher", () => {
     async (role, route, homeLabel, serviceCount) => {
       await renderHome(role, route);
 
-      expect(container.querySelector(".screen-head h1").textContent).toBe(
+      expect(container.querySelector(".screen-head h1").textContent).toContain(
         `Hello, ${role}!`
       );
       expect(container.querySelector('[data-testid="home-workspace"]')).toBeNull();

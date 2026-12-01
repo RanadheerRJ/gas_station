@@ -5,7 +5,6 @@ import { Notice } from "../../components/ui.jsx";
 import { Chip, ChipRow } from "../../components/Chip.jsx";
 import Skeleton from "../../components/Skeleton.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
-import { CreditIcon } from "../../components/icons.jsx";
 import { LoadingPanels, NumberRoll } from "../../components/motion.jsx";
 import { ChevronIcon, CloseIcon, PlusIcon, SearchIcon } from "../../components/icons.jsx";
 import StationFilter from "../../components/StationFilter.jsx";
@@ -370,7 +369,7 @@ export default function CreditList() {
 
             {visible.length === 0 ? (
               <EmptyState
-                icon={CreditIcon}
+                emoji={searching ? "search" : "receipt"}
                 headline={
                   searching
                     ? t("credit.searchEmpty", { query: search.trim() })

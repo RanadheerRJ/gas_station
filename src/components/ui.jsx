@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo, useState } from "react";
 import { NumberRoll } from "./motion.jsx";
+import { Emoji } from "./emoji.jsx";
 import { useLanguage } from "../state/LanguageContext.jsx";
 
 export const Panel = memo(function Panel({
@@ -106,6 +107,14 @@ export const Stat = memo(function Stat({
 });
 Stat.displayName = "Stat";
 
+/** The glyph that leads each kind of notice — the kind repeated as a picture. */
+export const NOTICE_EMOJI = {
+  error: "error",
+  good: "check",
+  attention: "warning",
+  info: "info",
+};
+
 export const Notice = memo(function Notice({
   kind = "info",
   children,
@@ -129,6 +138,11 @@ export const Notice = memo(function Notice({
   if (!children) return null;
   return (
     <div className={cls} role={ariaRole}>
+      <Emoji
+        name={NOTICE_EMOJI[kind] || "info"}
+        animate="pop"
+        className="notice__emoji"
+      />
       <span style={{ flex: 1 }}>{children}</span>
       {dismissible && onDismiss && (
         <button

@@ -27,6 +27,7 @@ import AccountPanel from "./AccountPanel.jsx";
 import ListRow from "./ListRow.jsx";
 import ServiceLauncher from "./ServiceLauncher.jsx";
 import { Chip } from "./Chip.jsx";
+import { Emoji } from "./emoji.jsx";
 import {
   BackIcon,
   ChartIcon,
@@ -165,7 +166,7 @@ const ConnBanner = memo(function ConnBanner({ online, restored, t }) {
   if (!online) {
     return (
       <div className="conn-banner" role="status" aria-live="assertive">
-        <span className="live-dot">●</span>
+        <Emoji name="offline" animate="pulse" />
         {t("chrome.offline")}
       </div>
     );
@@ -173,7 +174,7 @@ const ConnBanner = memo(function ConnBanner({ online, restored, t }) {
   if (restored) {
     return (
       <div className="conn-banner restored" role="status" aria-live="polite">
-        <span>●</span>
+        <Emoji name="check" animate="pop" />
         {t("chrome.backOnline")}
       </div>
     );
@@ -190,6 +191,7 @@ const InstallBar = memo(function InstallBar({ install, t }) {
       aria-label={t("chrome.installPrompt")}
     >
       <span>
+        <Emoji name="phone" animate="float" />
         {install.ios ? t("chrome.installIosPrompt") : t("chrome.installPrompt")}
       </span>
       {!install.ios && (
@@ -496,6 +498,7 @@ export default function Layout() {
           {showLauncher ? (
             <>
               <ScreenHeader
+                emoji="wave"
                 title={t("home.hello", {
                   name: String(profile.name || "").split(" ")[0],
                 })}
@@ -790,6 +793,7 @@ export const ScreenHeader = memo(function ScreenHeader({
   actions,
   filter,
   back,
+  emoji,
 }) {
   const { t } = useLanguage();
   return (
@@ -801,7 +805,12 @@ export const ScreenHeader = memo(function ScreenHeader({
           </Link>
         )}
         <div className="screen-head__titles">
-          <h1>{title}</h1>
+          {/* The emoji leads the title as a picture of it; it is decorative,
+              so the heading's name stays the words. */}
+          <h1>
+            {emoji && <Emoji name={emoji} animate="wave" />}
+            {title}
+          </h1>
           {sub && <div className="sub">{sub}</div>}
         </div>
         {(filter || actions) && (

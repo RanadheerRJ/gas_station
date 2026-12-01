@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Sheet from "../../components/Sheet.jsx";
+import { Notice } from "../../components/ui.jsx";
 import { useOneShot, prefersReducedMotion } from "../../components/motion.jsx";
 import { addShiftExpense, removeShiftExpense } from "../../lib/api";
 import { money, num } from "../../lib/format";
@@ -122,7 +123,7 @@ export default function ExpensesSheet({ open, onClose, shift, stationId, onChang
           </div>
         )}
 
-        {error && <div className="notice error">{error}</div>}
+        {error && <Notice kind="error">{error}</Notice>}
 
         <div className="sheet-form">
           <label className="field">

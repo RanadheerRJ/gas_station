@@ -1,4 +1,5 @@
 import Money from "../../components/Money.jsx";
+import { Emoji } from "../../components/emoji.jsx";
 import Sheet from "../../components/Sheet.jsx";
 import { ActionBar } from "../../components/ui.jsx";
 import { varianceLabel } from "../../lib/shiftMath.js";
@@ -125,6 +126,7 @@ export default function ReviewActionBar({
               onClick={() => onApprove()}
             >
               {t("shifts.approve")}
+              <Emoji name="thumbsUp" className="cta__emoji" />
             </button>
           </div>
         </div>

@@ -13,6 +13,8 @@ import { Notice, Panel, Segmented, Stat } from "../components/ui.jsx";
 import Sheet from "../components/Sheet.jsx";
 import ReportSheet from "../components/ReportSheet.jsx";
 import StepProgress from "../components/StepProgress.jsx";
+import Celebrate from "../components/Celebrate.jsx";
+import { Emoji } from "../components/emoji.jsx";
 import Money from "../components/Money.jsx";
 import VariancePill from "../components/VariancePill.jsx";
 import {
@@ -41,6 +43,36 @@ export default function Kit() {
   const [view, setView] = useState("overview");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [picked, setPicked] = useState(2);
+  // Bumping this remounts the celebration so the burst can be replayed.
+  const [burst, setBurst] = useState(0);
+
+  // A representative slice of the set — the ideas the screens actually use.
+  const emojiRow = [
+    "wave",
+    "pump",
+    "tank",
+    "clock",
+    "history",
+    "receipt",
+    "cash",
+    "chart",
+    "people",
+    "station",
+    "bolt",
+    "check",
+    "warning",
+    "error",
+    "info",
+    "party",
+    "lock",
+    "key",
+    "play",
+    "flag",
+    "upload",
+    "hourglass",
+    "back",
+    "refresh",
+  ];
 
   const tabs = [
     { id: "all", label: t("shifts.tabAll"), count: 12 },
@@ -232,6 +264,41 @@ export default function Kit() {
                 body={t("kit.emptyBody")}
                 actionLabel={t("shifts.startShift")}
                 onAction={() => setPicked((n) => n + 1)}
+              />
+            </Card>
+          </section>
+
+          <section className="kit__section">
+            <div className="section-label">
+              <h2>
+                <Emoji name="sparkles" />
+                {t("kit.emoji")}
+              </h2>
+              <button
+                type="button"
+                className="quiet"
+                onClick={() => setBurst((n) => n + 1)}
+              >
+                {t("kit.replay")}
+              </button>
+            </div>
+            <Card>
+              <div className="kit__emoji-row" aria-hidden="true">
+                {emojiRow.map((name) => (
+                  <Emoji key={name} name={name} size="lg" title={name} />
+                ))}
+              </div>
+              <div className="kit__celebrate">
+                <Celebrate key={burst} emoji="party" />
+                <div>
+                  <strong>{t("today.sentForReview")}</strong>
+                  <p className="small muted">{t("kit.emojiHint")}</p>
+                </div>
+              </div>
+              <EmptyState
+                emoji="inbox"
+                headline={t("kit.emptyTitle")}
+                body={t("kit.emptyBody")}
               />
             </Card>
           </section>

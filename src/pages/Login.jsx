@@ -5,6 +5,7 @@ import { supabaseConfigured } from "../lib/supabase";
 import { Notice, Segmented } from "../components/ui";
 import { useOneShot } from "../components/motion.jsx";
 import { PetravMark, PetravWordmark } from "../components/branding.jsx";
+import { Emoji } from "../components/emoji.jsx";
 import StickyCta from "../components/StickyCta.jsx";
 import { Chip } from "../components/Chip.jsx";
 import OverflowMenu from "../components/OverflowMenu.jsx";
@@ -246,7 +247,10 @@ export default function Login() {
         <div className="login__hero-inner">
           <PetravMark size={72} label="PÉTRAV" />
           <PetravWordmark height={30} />
-          <p className="login__welcome">{t("login.welcome")}</p>
+          <p className="login__welcome">
+            <Emoji name="wave" animate="wave" />
+            {t("login.welcome")}
+          </p>
         </div>
       </div>
 
@@ -285,7 +289,10 @@ export default function Login() {
 
               <div className="login-pin">
                 <div className="login-pin__head">
-                  <span className="login-pin__label">{t("login.pin")}</span>
+                  <span className="login-pin__label">
+                    <Emoji name="lock" />
+                    {t("login.pin")}
+                  </span>
                   <button
                     type="button"
                     className="login-pin__reveal"
@@ -370,6 +377,7 @@ export default function Login() {
         summary={tab === "staff" ? t("login.staff") : t("login.developer")}
         hint={missingReason}
         ctaLabel={busy ? t("login.checking") : t("login.signIn")}
+        ctaEmoji="key"
         onCta={submit}
         disabled={!formValid || !supabaseConfigured}
         busy={busy}

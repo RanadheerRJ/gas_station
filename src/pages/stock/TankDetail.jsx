@@ -327,6 +327,7 @@ export default function TankDetail() {
           }
           busy={busy}
           ctaLabel={mode === "dip" ? t("stock.saveDip") : t("stock.bookDelivery")}
+          ctaEmoji={mode === "dip" ? "save" : "package"}
           onCta={() =>
             document
               .getElementById(mode === "dip" ? "tank-dip-form" : "tank-delivery-form")

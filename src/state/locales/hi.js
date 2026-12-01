@@ -1005,5 +1005,9 @@ const hi = {
   "kit.steps": "चरण की प्रगति",
   "kit.exportSheet": "निर्यात शीट",
   "kit.exportOneDay": "एक दिन निर्यात",
+  "kit.emoji": "इमोजी और मोशन",
+  "kit.emojiHint":
+    "स्क्रीन में इस्तेमाल होने वाले इमोजी। Replay दबाने पर वही जश्न दिखता है जो शिफ्ट समीक्षा के लिए भेजने पर आता है।",
+  "kit.replay": "फिर से चलाएँ",
 };
 export default hi;
