@@ -653,6 +653,23 @@
   background: var(--surface);
 }
 
+/* The same featured slot in its other state: a shift is running, so the
+   action is Close and the tile wears the red family. Same shape as the
+   primary tile; the words and the colour agree. */
+.service-tile--stop {
+  background: var(--money-out-soft);
+  border-color: var(--money-out);
+}
+
+.service-tile--stop:hover {
+  background: var(--money-out-soft);
+  border-color: var(--money-out-action);
+}
+
+.service-tile--stop .service-tile__icon {
+  background: var(--surface);
+}
+
 /* Quick tiles: white card, pastel icon square, label beneath. */
 .service-tile--quick {
   flex-direction: column;

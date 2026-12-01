@@ -21,6 +21,9 @@ import { useStation } from "../state/useStation.js";
 import { routeDirection, useRouteTransition } from "./motion.jsx";
 import { PetravLockup, PetravMark, PetravWordmark } from "./branding.jsx";
 import { formatDate, todayISO } from "../lib/format";
+import { listShifts } from "../lib/api";
+import { SHIFT_STATUS } from "../lib/shiftMath";
+import { shiftPaths } from "../pages/shifts/paths.js";
 import Sheet from "./Sheet.jsx";
 import { avatarHue, initials } from "../lib/avatar.js";
 import AccountPanel from "./AccountPanel.jsx";
@@ -34,6 +37,7 @@ import {
   CheckIcon,
   ChevronIcon,
   CreditIcon,
+  FlagIcon,
   GlobeIcon,
   HistoryIcon,
   HomeIcon,
@@ -276,6 +280,14 @@ export default function Layout() {
           ? "/today/start"
           : null;
   const homePath = ROLE_HOME[profile?.role];
+  // The centre action's state: Start while no shift of mine is running,
+  // Close while one is. Looked up only for roles that have a start action.
+  const runningShiftId = useRunningShift(
+    Boolean(startPath),
+    stationId,
+    profile?.uid,
+    pathname
+  );
   const isRoleHome = pathname === homePath;
   const showLauncher = isRoleHome && revealedHomeKey !== locationKey;
 
@@ -556,19 +568,38 @@ export default function Layout() {
             />
           ))}
           {/* Start shift stays a prominent action, presented as the centre
-              pill in the six-slot bottom navigation. */}
-          {startPath && (
-            <NavLink
-              to={stationTarget(startPath)}
-              className={({ isActive }) => `tabbar__fab${isActive ? " active" : ""}`}
-              aria-label={t("shifts.startShift")}
-            >
-              <span className="tabbar__fab-circle" aria-hidden="true">
-                <PlusIcon size={18} style={{ color: "inherit" }} />
-              </span>
-              <span className="tabbar__fab-label">{t("shifts.startShift")}</span>
-            </NavLink>
-          )}
+              pill in the six-slot bottom navigation. Once the user's own
+              shift is running it becomes Close shift — green to go, red to
+              stop — so the bar never offers to start what is already on. */}
+          {startPath &&
+            (runningShiftId ? (
+              <NavLink
+                to={stationTarget(shiftPaths(profile?.role).close(runningShiftId))}
+                className={({ isActive }) =>
+                  `tabbar__fab tabbar__fab--stop${isActive ? " active" : ""}`
+                }
+                aria-label={t("shifts.closeShift")}
+                data-testid="fab-close"
+              >
+                <span className="tabbar__fab-circle" aria-hidden="true">
+                  <FlagIcon size={18} style={{ color: "inherit" }} />
+                </span>
+                <span className="tabbar__fab-label">{t("shifts.closeShift")}</span>
+              </NavLink>
+            ) : (
+              <NavLink
+                to={stationTarget(startPath)}
+                className={({ isActive }) =>
+                  `tabbar__fab tabbar__fab--go${isActive ? " active" : ""}`
+                }
+                aria-label={t("shifts.startShift")}
+              >
+                <span className="tabbar__fab-circle" aria-hidden="true">
+                  <PlusIcon size={18} style={{ color: "inherit" }} />
+                </span>
+                <span className="tabbar__fab-label">{t("shifts.startShift")}</span>
+              </NavLink>
+            ))}
           {tabs.slice(2).map((tab) => (
             <TabButton
               key={tab.to}
@@ -862,6 +893,47 @@ function useConnection() {
  * installGuidance in lib/pwa.js). Dismissal is remembered — nobody wants to
  * refuse the same bar twice a day.
  */
+/**
+ * The signed-in user's open shift at the selected station, if any, so the
+ * bar's centre action can say Close rather than Start.
+ *
+ * Re-read on every navigation: a shift is started on one screen and the
+ * button lives on all of them, and the one reliable sign that the state may
+ * have changed is that the user moved. Fails quiet — with no backend (tests,
+ * an unconfigured build) or a network error the button keeps offering Start,
+ * which is where it went before.
+ */
+function useRunningShift(enabled, stationId, uid, pathname) {
+  const [shiftId, setShiftId] = useState(null);
+  useEffect(() => {
+    if (!enabled || !stationId || !uid) {
+      setShiftId((current) => (current ? null : current));
+      return undefined;
+    }
+    let cancelled = false;
+    // Chained through a resolved promise so a synchronous throw from the
+    // API module (Supabase not configured) is a rejection, not a crash.
+    Promise.resolve()
+      .then(() => listShifts(stationId))
+      .then((shifts) => {
+        if (cancelled) return;
+        const mine = (shifts || []).find(
+          (shift) =>
+            shift.status === SHIFT_STATUS.OPEN &&
+            (shift.userId === uid || shift.employeeId === uid)
+        );
+        setShiftId(mine ? mine.id : null);
+      })
+      .catch(() => {
+        if (!cancelled) setShiftId((current) => (current ? null : current));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, stationId, uid, pathname]);
+  return shiftId;
+}
+
 function useInstallPrompt() {
   const [deferred, setDeferred] = useState(null);
   const [installed, setInstalled] = useState(false);

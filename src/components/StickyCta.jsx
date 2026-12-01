@@ -2,6 +2,9 @@ import { memo, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Emoji } from "./emoji.jsx";
 
+/** The two tones the pill can wear: green to start something, red to end it. */
+const TONES = new Set(["go", "stop"]);
+
 /**
  * The checkout bar: "View cart · 3 items" for a fuel station.
  *
@@ -18,7 +21,10 @@ import { Emoji } from "./emoji.jsx";
  * Approve / Send-back pairs — rendered left of the pill. `busy` swaps the
  * label for a spinner and blocks further presses. `ctaEmoji` adds the
  * action's glyph after the label, decorative and hidden from assistive tech
- * so the pill's name stays the words.
+ * so the pill's name stays the words. `tone` colour-codes the pill by what
+ * the action does — "go" (green, start something) or "stop" (red, end it) —
+ * so a shift's next step reads before the words do; the label never
+ * changes, so colour is never the only signal.
  *
  * Performance & robustness:
  * - Memoized: avoids re-rendering on unrelated parent updates (e.g. form typing).
@@ -33,6 +39,7 @@ function StickyCta({
   liveSummary = false,
   ctaLabel,
   ctaEmoji,
+  tone = "",
   onCta,
   ctaTo,
   disabled = false,
@@ -69,12 +76,19 @@ function StickyCta({
     [busy, ctaLabel, ctaEmoji]
   );
 
+  // Only the two tones that carry meaning become classes; anything else
+  // leaves the pill navy rather than inventing a style nobody defined.
+  const pillClass = useMemo(
+    () => `cta sticky-cta__btn${TONES.has(tone) ? ` cta--${tone}` : ""}`,
+    [tone]
+  );
+
   const action = useMemo(() => {
     if (ctaTo && !blocked) {
       return (
         <Link
           to={ctaTo}
-          className="cta sticky-cta__btn"
+          className={pillClass}
           aria-busy={busy || undefined}
           aria-label={ariaLabel}
         >
@@ -85,7 +99,7 @@ function StickyCta({
     return (
       <button
         type="button"
-        className="cta sticky-cta__btn"
+        className={pillClass}
         onClick={handleClick}
         disabled={blocked}
         aria-busy={busy || undefined}
@@ -94,7 +108,7 @@ function StickyCta({
         {pill}
       </button>
     );
-  }, [ctaTo, blocked, busy, ariaLabel, pill, handleClick]);
+  }, [ctaTo, blocked, busy, ariaLabel, pill, pillClass, handleClick]);
 
   return (
     <>

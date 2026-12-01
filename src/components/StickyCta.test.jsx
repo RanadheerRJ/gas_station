@@ -113,4 +113,34 @@ describe("StickyCta", () => {
     expect(secondary).toBeTruthy();
     expect(secondary.textContent).toBe("Send back");
   });
+
+  describe("tone", () => {
+    it("leaves the pill navy by default, so existing bars are untouched", () => {
+      const container = render(<StickyCta ctaLabel="Save" onCta={() => {}} />);
+      const pill = container.querySelector(".sticky-cta .cta");
+      expect(pill.className).toBe("cta sticky-cta__btn");
+    });
+
+    it("colour-codes the pill by what the action does — go or stop — on both the button and the link", () => {
+      const button = render(
+        <StickyCta ctaLabel="Start shift" tone="go" onCta={() => {}} />
+      );
+      expect(button.querySelector(".cta").className).toContain("cta--go");
+
+      const link = render(
+        <StickyCta ctaLabel="Close shift" tone="stop" ctaTo="/today/shift/1/close" />
+      );
+      expect(link.querySelector("a.cta").className).toContain("cta--stop");
+      expect(link.querySelector("a.cta").getAttribute("href")).toBe(
+        "/today/shift/1/close"
+      );
+    });
+
+    it("ignores a tone it does not know, leaving the pill navy", () => {
+      const container = render(
+        <StickyCta ctaLabel="Save" tone="chartreuse" onCta={() => {}} />
+      );
+      expect(container.querySelector(".cta").className).toBe("cta sticky-cta__btn");
+    });
+  });
 });
