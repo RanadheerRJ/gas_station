@@ -102,6 +102,7 @@ export const NAV_EMOJI = {
   "nav.reports": "chart",
   "nav.account": "id",
   "shifts.startShift": "play",
+  "shifts.closeShift": "flag",
 };
 
 /**

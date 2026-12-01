@@ -55,6 +55,11 @@ This document describes the systematic refactoring applied to every UI component
 - **styles/emoji.css** (imported after motion.css) — emoji sizing by placement, the `wave`/`pop`/`float`/`pop-float`/`wiggle`/`pulse` variants, confetti keyframes, the active tab's landing bounce, hover lift for cards and tiles (via the `translate` property, so the content-settle animation's `transform` fill never wins), the CTA sheen on hover, the step-progress dot pop, and the station scene's drifting clouds and blinking pump displays. Timings are tokens (`--ease-spring`, `--duration-pop`, `--duration-wave`, `--duration-float`, `--duration-confetti`, `--sheen`). Everything is switched off under `prefers-reduced-motion`.
 - The tab bar keeps its SVG glyphs: emojis are the warm register, navigation stays crisp.
 
+### The shift's next action: Start, then Close
+
+- Once the signed-in user's shift is running, every place that offered **Start shift** offers **Close shift** instead, straight to the close screen: the launcher's featured tile (`ServiceLauncher` reads `runningShiftId` off its own shift load), the Today dashboard's pinned pill and first quick tile, and the tab bar's centre button (`Layout` → `useRunningShift`, re-read on every navigation, fails quiet without a backend). Someone else's running shift never flips it. The running-shift screen stays one tap away on the hero card's "View shift".
+- Colour-coded as a pair: `StickyCta tone="go"` (green, `--money-in-action`) to start, `tone="stop"` (red, `--money-out-action`) to close; the launcher's close tile is `.service-tile--stop`, the centre button `.tabbar__fab--go` / `--stop`. The label always changes with the colour, so colour repeats the words rather than carrying them.
+
 ### New Utilities
 
 - **`src/lib/hooks.js`** — `useDebouncedValue`, `useThrottledCallback`, `useStableCallback`, `usePrevious`, `useIsMounted`, `useInView` (IntersectionObserver), `useMediaQuery`, `useIdleCallback`, `useBusyGuard`.

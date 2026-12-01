@@ -15,6 +15,7 @@ import {
   ChevronIcon,
   EyeIcon,
   EyeOffIcon,
+  FlagIcon,
   PlusIcon,
   RefreshIcon,
   StationIcon,
@@ -50,6 +51,7 @@ const TILE_TONE = {
   "nav.pumpsRates": "blue",
   "nav.staffAccess": "purple",
   "nav.account": "neutral",
+  "shifts.closeShift": "red",
 };
 
 /** One-line subtitles for the featured card's option tiles. */
@@ -61,12 +63,20 @@ const TILE_BODY = {
   "nav.dailyLedger": "home.ledgerBody",
   "nav.reports": "home.reportsBody",
   "nav.history": "home.historyBody",
+  "shifts.closeShift": "home.closeShiftBody",
 };
 
 function OptionTile({ item, isHome, onOpenHome, primary, stationTarget }) {
   const { t } = useLanguage();
   const Icon = item.Icon;
   const tone = TILE_TONE[item.label] || "neutral";
+  // The featured action wears its meaning: accent-soft to start a shift,
+  // the red family to close the one that is running.
+  const variant = item.stop
+    ? " service-tile--stop"
+    : primary
+      ? " service-tile--primary"
+      : "";
   const glyph = emojiFor(item.label);
   const contents = (
     <>
@@ -88,7 +98,7 @@ function OptionTile({ item, isHome, onOpenHome, primary, stationTarget }) {
       </span>
     </>
   );
-  const cls = `service-tile service-tile--option${primary ? " service-tile--primary" : ""}`;
+  const cls = `service-tile service-tile--option${variant}`;
   return (
     <li className="service-grid__item">
       {isHome ? (
@@ -192,12 +202,22 @@ export default function ServiceLauncher({
           role === "attendant"
             ? shifts.find((shift) => shift.status === SHIFT_STATUS.OPEN)
             : null;
+        // Whose shift is on, for the featured action: Start, or Close. For
+        // an attendant the list is already only their own; for the other
+        // roles it is the whole station's, so match on the operator.
+        const myOpen = shifts.find(
+          (shift) =>
+            shift.status === SHIFT_STATUS.OPEN &&
+            (shift.userId === profile.uid || shift.employeeId === profile.uid)
+        );
         const summary = {
           id: stationId,
           name: stationName,
           sales: totals.reduce((sum, item) => sum + item.gross, 0),
           litres: totals.reduce((sum, item) => sum + item.totalLitres, 0),
           expenses: openMine ? shiftTotals(openMine).expensesTotal : 0,
+          // The one fact the featured tile needs: is my shift already on?
+          runningShiftId: myOpen?.id || null,
           outstanding: customers.reduce(
             (sum, customer) => sum + Number(customer.outstandingBalance || 0),
             0
@@ -296,9 +316,23 @@ export default function ServiceLauncher({
   const destinations = [...tabs, ...more];
   const byTo = (to) => destinations.find((item) => item.to === to);
   const home = destinations.find((item) => item.to === homePath);
-  const start = startPath
-    ? { to: startPath, label: "shifts.startShift", Icon: PlusIcon }
-    : null;
+  // Once the attendant's shift is running, the featured action is no longer
+  // to start one — it is to close it. "Start shift" would only redirect to
+  // the running shift, so the tile says where it actually goes.
+  const runningShiftId =
+    hasSummary && data.summaries[0].runningShiftId
+      ? data.summaries[0].runningShiftId
+      : null;
+  const start = !startPath
+    ? null
+    : runningShiftId
+      ? {
+          to: paths.close(runningShiftId),
+          label: "shifts.closeShift",
+          Icon: FlagIcon,
+          stop: true,
+        }
+      : { to: startPath, label: "shifts.startShift", Icon: PlusIcon };
 
   const prefix = role === "owner" ? "/owner" : role === "manager" ? "/station" : "/today";
   const featured =

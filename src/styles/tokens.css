@@ -49,6 +49,17 @@
   --money-in-action-hover: #117a4b;
   --money-action-ink: #ffffff;
 
+  /* ---- shift lifecycle action tones ----
+     The checkout pill is navy by default. The two actions that bracket a
+     shift wear the traffic-light pair so the next step reads from across
+     the forecourt: green starts something, red ends it. Red here is the
+     action colour, deeper than the --money-out figure red so white ink on
+     it clears AA; the label always says which action it is. */
+  --money-out-action: #b42318;
+  --money-out-action-hover: #961d14;
+  --money-in-action-shadow: 0 8px 20px -8px rgba(21, 148, 91, 0.42);
+  --money-out-action-shadow: 0 8px 20px -8px rgba(180, 35, 24, 0.42);
+
   /* ---- PÉTRAV brand mark & fuel family tokens ---- */
   --petrav-pump: #10213f;
   --petrav-display: #ffffff;
@@ -226,6 +237,10 @@
   --money-in-action: #15945b;
   --money-in-action-hover: #19ad6b;
   --money-action-ink: #ffffff;
+  --money-out-action: #c53030;
+  --money-out-action-hover: #dc2626;
+  --money-in-action-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+  --money-out-action-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
 
   --fuel-petrol: #4ade80;
   --fuel-petrol-soft: #113325;

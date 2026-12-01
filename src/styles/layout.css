@@ -296,6 +296,35 @@
   background: var(--accent-strong);
 }
 
+/* The centre action is colour-coded by what it does, the same pair the
+   checkout pill uses: green while a shift can be started, red while one is
+   running and the button closes it. The label changes with it, so the
+   colour repeats the words rather than carrying them. */
+.tabbar__fab--go .tabbar__fab-circle {
+  background: var(--money-in-action);
+}
+
+.tabbar__fab--go.active {
+  color: var(--money-in);
+}
+
+.tabbar__fab--go.active .tabbar__fab-circle {
+  background: var(--money-in-action-hover);
+}
+
+.tabbar__fab--stop .tabbar__fab-circle {
+  background: var(--money-out-action);
+}
+
+.tabbar__fab--stop,
+.tabbar__fab--stop:hover {
+  color: var(--money-out);
+}
+
+.tabbar__fab--stop.active .tabbar__fab-circle {
+  background: var(--money-out-action-hover);
+}
+
 .tabbar__fab-label {
   display: -webkit-box;
   width: 100%;

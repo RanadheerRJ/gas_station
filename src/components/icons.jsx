@@ -254,6 +254,16 @@ export const BackIcon = memo(function BackIcon(props) {
   );
 });
 
+/** Chequered flag, for closing a shift. */
+export const FlagIcon = memo(function FlagIcon(props) {
+  return (
+    <svg {...base({ ...props, color: props.color ?? "money-out" })}>
+      <path d="M5 21V4" />
+      <path d="M5 4h12l-2.5 4L17 12H5" />
+    </svg>
+  );
+});
+
 /** Plus, for add actions. */
 export const PlusIcon = memo(function PlusIcon(props) {
   return (

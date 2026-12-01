@@ -135,6 +135,15 @@ export default function Kit() {
               <button type="button" className="cta">
                 {t("shifts.startShift")}
               </button>
+              {/* The shift lifecycle pair: green to start, red to close. */}
+              <button type="button" className="cta cta--go">
+                {t("shifts.startShift")}
+                <Emoji name="play" className="cta__emoji" />
+              </button>
+              <button type="button" className="cta cta--stop">
+                {t("shifts.closeShift")}
+                <Emoji name="flag" className="cta__emoji" />
+              </button>
               <button type="button" className="cta" disabled>
                 {t("common.saving")}
               </button>
@@ -438,6 +447,8 @@ export default function Kit() {
         summary={t("kit.stickySummary", { count: picked })}
         hint={t("kit.stickyHint")}
         ctaLabel={t("shifts.startShift")}
+        ctaEmoji="play"
+        tone="go"
         onCta={() => setPicked((n) => n + 1)}
         secondary={
           <button type="button" onClick={() => setPicked(0)}>

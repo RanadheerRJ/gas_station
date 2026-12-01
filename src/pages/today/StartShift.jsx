@@ -361,6 +361,7 @@ export default function StartShift() {
                   : tn(picked.length, "shifts.startOnOne", "shifts.startOn")
               }
               ctaEmoji="play"
+              tone="go"
               disabled={picked.length === 0}
               onCta={start}
               busy={busy}

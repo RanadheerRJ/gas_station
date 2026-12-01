@@ -250,6 +250,7 @@ export default function ShiftRun() {
           }
           ctaLabel={t("shifts.closeShift")}
           ctaEmoji="flag"
+          tone="stop"
           onCta={() => navigate(`/today/shift/${shift.id}/close`)}
         />
       </div>

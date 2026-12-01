@@ -958,6 +958,27 @@ button.small {
   opacity: 0.55;
 }
 
+/* Action tones. A green pill starts something, a red one ends it — the
+   shift's next step reads from a distance, while the label says which.
+   Same shape, same ink; only the colour and its tinted shadow change. */
+.cta--go {
+  background: var(--money-in-action);
+  box-shadow: var(--money-in-action-shadow);
+}
+
+.cta--go:hover:not(:disabled) {
+  background: var(--money-in-action-hover);
+}
+
+.cta--stop {
+  background: var(--money-out-action);
+  box-shadow: var(--money-out-action-shadow);
+}
+
+.cta--stop:hover:not(:disabled) {
+  background: var(--money-out-action-hover);
+}
+
 /* Header tools: report/export, add actions, station filter. */
 .tool-btn {
   display: inline-flex;

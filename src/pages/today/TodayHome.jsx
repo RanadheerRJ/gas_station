@@ -329,16 +329,17 @@ export default function TodayHome() {
                 </h2>
               </div>
               <div className="quick-grid">
+                {/* The shift's next step: start one, or close the one that is
+                    running. Colour-coded to match the pinned pill — green to
+                    go, red to stop — so the state reads before the words. */}
                 <Link
-                  to={myShift ? paths.run(myShift.id) : paths.start}
-                  className="quick-tile"
+                  to={myShift ? paths.close(myShift.id) : paths.start}
+                  className={`quick-tile quick-tile--${myShift ? "red" : "green"}`}
                 >
                   <span className="quick-tile__icon" aria-hidden="true">
-                    <Emoji name={myShift ? "clock" : "play"} />
+                    <Emoji name={myShift ? "flag" : "play"} />
                   </span>
-                  <span>
-                    {myShift ? t("today.continueShift") : t("shifts.startShift")}
-                  </span>
+                  <span>{t(myShift ? "shifts.closeShift" : "shifts.startShift")}</span>
                 </Link>
                 <Link to={paths.list} className="quick-tile quick-tile--red">
                   <span className="quick-tile__icon" aria-hidden="true">
@@ -475,9 +476,10 @@ export default function TodayHome() {
             {myShift ? (
               <StickyCta
                 summary={`${t("today.shiftRunning")} · ${elapsedLabel(elapsedMs, t)}`}
-                ctaLabel={t("today.continueShift")}
-                ctaEmoji="clock"
-                onCta={() => navigate(paths.run(myShift.id))}
+                ctaLabel={t("shifts.closeShift")}
+                ctaEmoji="flag"
+                tone="stop"
+                onCta={() => navigate(paths.close(myShift.id))}
                 secondary={
                   <button
                     type="button"
@@ -500,6 +502,7 @@ export default function TodayHome() {
                 }
                 ctaLabel={t("shifts.startShift")}
                 ctaEmoji="play"
+                tone="go"
                 onCta={() => navigate(paths.start)}
                 disabled={!canStart}
               />

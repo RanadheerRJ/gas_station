@@ -128,6 +128,7 @@ async function mountToday() {
             <Route path="/today" element={<TodayHome />} />
             <Route path="/today/history/:id/edit" element={<div data-testid="edit" />} />
             <Route path="/today/shift/:id" element={<div data-testid="run" />} />
+            <Route path="/today/shift/:id/close" element={<div data-testid="close" />} />
           </Routes>
         </LanguageProvider>
       </MemoryRouter>
@@ -176,6 +177,9 @@ describe("attendant Today: no shift running", () => {
     );
     expect(start).toBeTruthy();
     expect(start.disabled).toBe(false);
+    // Colour-coded as the action that starts something.
+    expect(start.classList.contains("cta--go")).toBe(true);
+    expect(start.classList.contains("cta--stop")).toBe(false);
   });
 
   it("disables Start when every nozzle is busy, without hiding why", async () => {
@@ -191,7 +195,7 @@ describe("attendant Today: no shift running", () => {
 });
 
 describe("attendant Today: shift running", () => {
-  it("leads with the running card, nozzle chips and a Continue button", async () => {
+  it("leads with the running card, nozzle chips, and a Close shift pill in red", async () => {
     api.listShifts.mockResolvedValue([MY_OPEN_SHIFT]);
     await mountToday();
 
@@ -204,10 +208,18 @@ describe("attendant Today: shift running", () => {
       "P1 · N2"
     );
 
-    const continueButton = [...container.querySelectorAll("button")].find((button) =>
-      button.textContent.trim().startsWith("Continue shift")
-    );
-    expect(continueButton).toBeTruthy();
+    // Once the shift is on, the next step is to close it: the pinned pill
+    // says Close shift, not Continue or Start, and goes straight to the
+    // close screen rather than by way of the running-shift screen.
+    const pill = container.querySelector(".sticky-cta .cta");
+    expect(pill.textContent.trim().startsWith("Close shift")).toBe(true);
+    expect(pill.classList.contains("cta--stop")).toBe(true);
+    expect(pill.classList.contains("cta--go")).toBe(false);
+
+    await click(pill);
+    expect(container.querySelector('[data-testid="close"]')).toBeTruthy();
+    expect(container.querySelector('[data-testid="run"]')).toBeNull();
+
     // The one primary action is pinned, and it is not Start.
     const start = [...container.querySelectorAll("button")].find((button) =>
       button.textContent.trim().startsWith("Start shift")

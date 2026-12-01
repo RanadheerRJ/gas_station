@@ -314,3 +314,65 @@ describe("service launcher loading and recovery", () => {
     expect(api.listShifts).not.toHaveBeenCalled();
   });
 });
+
+describe("the launcher's featured shift action follows the shift's state", () => {
+  function optionTile(label) {
+    return [...container.querySelectorAll(".service-tile--option")].find(
+      (tile) => tile.querySelector(".service-tile__label")?.textContent === label
+    );
+  }
+
+  it("leads with Start shift, as the primary tile, while nothing is running", async () => {
+    api.listShifts.mockResolvedValue([shift({ id: "done", uid: "u-attendant" })]);
+    await renderLauncher("attendant", { canSwitchStation: false });
+
+    const start = optionTile("Start shift");
+    expect(start).toBeTruthy();
+    expect(start.getAttribute("href")).toBe("/today/start?station=s2");
+    expect(start.classList.contains("service-tile--primary")).toBe(true);
+    expect(start.classList.contains("service-tile--stop")).toBe(false);
+    expect(optionTile("Close shift")).toBeUndefined();
+  });
+
+  it("becomes Close shift, in the red family, once the attendant's own shift is running", async () => {
+    api.listShifts.mockResolvedValue([
+      shift({ id: "live", uid: "u-attendant", status: "open" }),
+      shift({ id: "done", uid: "u-attendant" }),
+    ]);
+    await renderLauncher("attendant", { canSwitchStation: false });
+
+    // Next time the launcher opens, the first thing offered is the close,
+    // straight to the close screen — "Start shift" would only redirect.
+    const close = optionTile("Close shift");
+    expect(close).toBeTruthy();
+    expect(close.getAttribute("href")).toBe("/today/shift/live/close?station=s2");
+    expect(close.classList.contains("service-tile--stop")).toBe(true);
+    expect(close.classList.contains("service-tile--primary")).toBe(false);
+    expect(close.querySelector(".service-tile__body").textContent).toBe(
+      "Enter the closing readings and send for review"
+    );
+    expect(optionTile("Start shift")).toBeUndefined();
+  });
+
+  it("keeps offering Start while only a co-worker's shift is running", async () => {
+    api.listShifts.mockResolvedValue([
+      shift({ id: "theirs", uid: "u-other", status: "open" }),
+    ]);
+    await renderLauncher("attendant", { canSwitchStation: false });
+
+    expect(optionTile("Start shift")).toBeTruthy();
+    expect(optionTile("Close shift")).toBeUndefined();
+  });
+
+  it("offers the owner Close shift for the owner's own running shift, in the owner's prefix", async () => {
+    api.listShifts.mockResolvedValue([
+      shift({ id: "mine", uid: "u-owner", status: "open" }),
+      shift({ id: "theirs", uid: "u-attendant", status: "open" }),
+    ]);
+    await renderLauncher("owner");
+
+    const close = optionTile("Close shift");
+    expect(close.getAttribute("href")).toBe("/owner/shifts/mine/close?station=s2");
+    expect(close.classList.contains("service-tile--stop")).toBe(true);
+  });
+});
