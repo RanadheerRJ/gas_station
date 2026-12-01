@@ -10,16 +10,14 @@ import { Card } from "./Card.jsx";
 import { Notice, Stat } from "./ui.jsx";
 import Skeleton from "./Skeleton.jsx";
 import StationScene from "./StationScene.jsx";
+import { Emoji, emojiFor } from "./emoji.jsx";
 import {
   ChevronIcon,
   EyeIcon,
   EyeOffIcon,
   PlusIcon,
   RefreshIcon,
-  ShiftIcon,
   StationIcon,
-  StoreIcon,
-  WalletIcon,
 } from "./icons.jsx";
 
 /**
@@ -69,13 +67,18 @@ function OptionTile({ item, isHome, onOpenHome, primary, stationTarget }) {
   const { t } = useLanguage();
   const Icon = item.Icon;
   const tone = TILE_TONE[item.label] || "neutral";
+  const glyph = emojiFor(item.label);
   const contents = (
     <>
       <span
         className={`service-tile__icon service-tile__icon--${tone}`}
         aria-hidden="true"
       >
-        <Icon size={21} style={{ color: "inherit" }} />
+        {glyph ? (
+          <Emoji glyph={glyph} />
+        ) : (
+          <Icon size={21} style={{ color: "inherit" }} />
+        )}
       </span>
       <span className="service-tile__text">
         <span className="service-tile__label">{t(item.label)}</span>
@@ -105,6 +108,7 @@ function QuickTile({ item, stationTarget }) {
   const { t } = useLanguage();
   const Icon = item.Icon;
   const tone = TILE_TONE[item.label] || "neutral";
+  const glyph = emojiFor(item.label);
   return (
     <li className="service-grid__item">
       <Link to={stationTarget(item.to)} className="service-tile service-tile--quick">
@@ -112,7 +116,11 @@ function QuickTile({ item, stationTarget }) {
           className={`service-tile__icon service-tile__icon--${tone}`}
           aria-hidden="true"
         >
-          <Icon size={22} style={{ color: "inherit" }} />
+          {glyph ? (
+            <Emoji glyph={glyph} />
+          ) : (
+            <Icon size={22} style={{ color: "inherit" }} />
+          )}
         </span>
         <span className="service-tile__label">{t(item.label)}</span>
       </Link>
@@ -335,7 +343,7 @@ export default function ServiceLauncher({
         >
           <span className="buddy-id__action">{t("chrome.switchStation")}: </span>
           <span className="buddy-id__icon" aria-hidden="true">
-            <StoreIcon size={22} />
+            <Emoji name="station" />
           </span>
           <span className="buddy-id__text">
             <span className="buddy-id__name">{idName}</span>
@@ -350,7 +358,7 @@ export default function ServiceLauncher({
       ) : (
         <div className="buddy-id buddy-id--static">
           <span className="buddy-id__icon" aria-hidden="true">
-            <StoreIcon size={22} />
+            <Emoji name="station" />
           </span>
           <span className="buddy-id__text">
             <span className="buddy-id__name">{idName}</span>
@@ -366,7 +374,7 @@ export default function ServiceLauncher({
         <StationScene className="buddy-balance__scene" />
         <div className="buddy-balance__head">
           <span className="buddy-balance__chip" aria-hidden="true">
-            <WalletIcon size={16} />
+            <Emoji name="cash" />
           </span>
           <span className="buddy-balance__label">{t("today.sales")}</span>
           <button
@@ -456,7 +464,7 @@ export default function ServiceLauncher({
           aria-expanded={optionsOpen}
         >
           <span className="buddy-service__icon" aria-hidden="true">
-            <ShiftIcon size={22} />
+            <Emoji name="clock" />
           </span>
           <span className="buddy-service__titles">
             <span className="buddy-service__title">{t("nav.shifts")}</span>
@@ -488,7 +496,10 @@ export default function ServiceLauncher({
       {/* ---- quick actions: the pastel icon row ---- */}
       <section className="buddy-section" aria-labelledby="buddy-quick-title">
         <div className="section-label">
-          <h2 id="buddy-quick-title">{t("today.quickActions")}</h2>
+          <h2 id="buddy-quick-title">
+            <Emoji name="bolt" />
+            {t("today.quickActions")}
+          </h2>
         </div>
         <ul className="service-grid service-grid--quick">
           {quickItems.map((item) => (
@@ -528,6 +539,7 @@ export default function ServiceLauncher({
       <section className="buddy-section" aria-labelledby="buddy-snapshot-title">
         <div className="section-label">
           <h2 id="buddy-snapshot-title">
+            <Emoji name="chart" />
             {t(role === "attendant" ? "home.yourSnapshot" : "home.businessSnapshot")}
           </h2>
         </div>

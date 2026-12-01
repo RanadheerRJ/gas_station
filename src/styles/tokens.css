@@ -178,6 +178,15 @@
   --duration-loop: 1100ms;
   --duration-skeleton: 1400ms;
   --duration-fill: 720ms;
+  /* Emoji and celebration motion: a springy arrival, a hand-wave, a slow
+     idle float, and the confetti fall. Longer than the UI timings on
+     purpose — these are the only animations meant to be noticed. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-pop: 420ms;
+  --duration-wave: 1500ms;
+  --duration-float: 3200ms;
+  --duration-confetti: 1300ms;
+  --sheen: rgba(255, 255, 255, 0.22);
 }
 
 :root[data-theme="dark"] {

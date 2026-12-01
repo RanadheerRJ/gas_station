@@ -7,7 +7,6 @@ import { LoadingPanels } from "../../components/motion.jsx";
 import Skeleton from "../../components/Skeleton.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
 import Sheet from "../../components/Sheet.jsx";
-import { LedgerIcon } from "../../components/icons.jsx";
 import { monthOf, shiftMonth } from "../../lib/reportMath.js";
 import VariancePill from "../../components/VariancePill.jsx";
 import { ChevronIcon } from "../../components/icons.jsx";
@@ -189,7 +188,7 @@ export default function LedgerList() {
         {loading ? (
           <Skeleton shape="card" count={3} />
         ) : days.length === 0 ? (
-          <EmptyState icon={LedgerIcon} headline={t("ledger.empty")} />
+          <EmptyState emoji="calendar" headline={t("ledger.empty")} />
         ) : (
           <>
             <section className="card month-dial">
@@ -257,7 +256,7 @@ export default function LedgerList() {
             </section>
 
             {monthDays.length === 0 ? (
-              <EmptyState icon={LedgerIcon} headline={t("ledger.emptyRange")} />
+              <EmptyState emoji="inbox" headline={t("ledger.emptyRange")} />
             ) : (
               weeks.map(({ week, items }) => (
                 <section key={week} className="ledger-week">

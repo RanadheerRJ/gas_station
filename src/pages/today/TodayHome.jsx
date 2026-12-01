@@ -9,19 +9,12 @@ import ListRow from "../../components/ListRow.jsx";
 import StickyCta from "../../components/StickyCta.jsx";
 import Skeleton from "../../components/Skeleton.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
+import Celebrate from "../../components/Celebrate.jsx";
+import { Emoji } from "../../components/emoji.jsx";
 import { useNow } from "../../state/useNow.js";
 import { elapsedLabel } from "../../lib/elapsed.js";
 import { useLanguage } from "../../state/LanguageContext.jsx";
-import {
-  CheckIcon,
-  CreditIcon,
-  HistoryIcon,
-  PlusIcon,
-  PumpIcon,
-  RefreshIcon,
-  ShiftIcon,
-  TankIcon,
-} from "../../components/icons.jsx";
+import { PlusIcon, RefreshIcon, ShiftIcon } from "../../components/icons.jsx";
 import { useAuth } from "../../state/AuthContext.jsx";
 import { useStation } from "../../state/useStation.js";
 import { listNozzleOccupancy, listPumps, listShifts, readableError } from "../../lib/api";
@@ -206,8 +199,11 @@ export default function TodayHome() {
                 aria-labelledby="sent-card-title"
                 data-testid="sent-confirmation"
               >
+                {/* The one finished thing in the app gets the one flourish:
+                    a party emoji and a burst of confetti (still under
+                    reduced motion). */}
                 <span className="sent-card__icon" aria-hidden="true">
-                  <CheckIcon size={22} />
+                  <Celebrate emoji="party" />
                 </span>
                 <div className="sent-card__body">
                   <h2 id="sent-card-title">{t("today.sentForReview")}</h2>
@@ -226,7 +222,7 @@ export default function TodayHome() {
             {sentBack && (
               <section className="card sentback-card" aria-labelledby="sentback-title">
                 <span className="sentback-card__icon" aria-hidden="true">
-                  ↩
+                  <Emoji name="back" animate="wiggle" />
                 </span>
                 <div className="sentback-card__body">
                   <h2 id="sentback-title">{t("today.sentBackTitle")}</h2>
@@ -248,7 +244,10 @@ export default function TodayHome() {
                 figure, and the whole card continues into the shift. */}
             <section className="dashboard-section" aria-labelledby="shift-status-title">
               <div className="section-label">
-                <h2 id="shift-status-title">{t("nav.shift")}</h2>
+                <h2 id="shift-status-title">
+                  <Emoji name="clock" />
+                  {t("nav.shift")}
+                </h2>
               </div>
               {myShift ? (
                 <Link
@@ -300,7 +299,7 @@ export default function TodayHome() {
               ) : (
                 <div className="shift-empty">
                   <div className="shift-empty__icon">
-                    <PumpIcon size={21} />
+                    <Emoji name="pump" animate="pop" />
                   </div>
                   <div className="shift-empty__copy">
                     <strong>{t("today.noShift")}</strong>
@@ -324,7 +323,10 @@ export default function TodayHome() {
                 labelled targets for the places an attendant actually goes. */}
             <section className="dashboard-section" aria-labelledby="quick-actions-title">
               <div className="section-label">
-                <h2 id="quick-actions-title">{t("today.quickActions")}</h2>
+                <h2 id="quick-actions-title">
+                  <Emoji name="bolt" />
+                  {t("today.quickActions")}
+                </h2>
               </div>
               <div className="quick-grid">
                 <Link
@@ -332,7 +334,7 @@ export default function TodayHome() {
                   className="quick-tile"
                 >
                   <span className="quick-tile__icon" aria-hidden="true">
-                    {myShift ? <ShiftIcon size={23} /> : <PlusIcon size={23} />}
+                    <Emoji name={myShift ? "clock" : "play"} />
                   </span>
                   <span>
                     {myShift ? t("today.continueShift") : t("shifts.startShift")}
@@ -340,19 +342,19 @@ export default function TodayHome() {
                 </Link>
                 <Link to={paths.list} className="quick-tile quick-tile--red">
                   <span className="quick-tile__icon" aria-hidden="true">
-                    <HistoryIcon size={23} style={{ color: "inherit" }} />
+                    <Emoji name="history" />
                   </span>
                   <span>{t("nav.history")}</span>
                 </Link>
                 <Link to="/today/credit" className="quick-tile quick-tile--amber">
                   <span className="quick-tile__icon" aria-hidden="true">
-                    <CreditIcon size={23} />
+                    <Emoji name="receipt" />
                   </span>
                   <span>{t("nav.creditCustomers")}</span>
                 </Link>
                 <Link to="/today/stock" className="quick-tile quick-tile--green">
                   <span className="quick-tile__icon" aria-hidden="true">
-                    <TankIcon size={23} />
+                    <Emoji name="tank" />
                   </span>
                   <span>{t("nav.groundStock")}</span>
                 </Link>
@@ -362,7 +364,10 @@ export default function TodayHome() {
             {/* Today's numbers as a scrolling row of stat cards. */}
             <section className="dashboard-section" aria-labelledby="today-numbers-title">
               <div className="section-label">
-                <h2 id="today-numbers-title">{t("today.sales")}</h2>
+                <h2 id="today-numbers-title">
+                  <Emoji name="cash" />
+                  {t("today.sales")}
+                </h2>
               </div>
               <div
                 className="quick-stat-row"
@@ -401,7 +406,10 @@ export default function TodayHome() {
             {freeByFuel.length > 0 && !myShift && (
               <section className="dashboard-section" aria-labelledby="free-nozzles-title">
                 <div className="section-label">
-                  <h2 id="free-nozzles-title">{t("today.availableNozzles")}</h2>
+                  <h2 id="free-nozzles-title">
+                    <Emoji name="pump" />
+                    {t("today.availableNozzles")}
+                  </h2>
                 </div>
                 <ChipRow label={t("today.availableNozzles")}>
                   {freeByFuel.map(([fuel, count]) => (
@@ -420,7 +428,10 @@ export default function TodayHome() {
 
             <section className="dashboard-section" aria-labelledby="recent-shifts-title">
               <div className="section-label">
-                <h2 id="recent-shifts-title">{t("today.recentShifts")}</h2>
+                <h2 id="recent-shifts-title">
+                  <Emoji name="history" />
+                  {t("today.recentShifts")}
+                </h2>
                 <Link to={paths.list} className="see-all">
                   {t("today.seeAll")}
                 </Link>
@@ -453,7 +464,7 @@ export default function TodayHome() {
               ) : (
                 <Card>
                   <EmptyState
-                    icon={HistoryIcon}
+                    emoji="history"
                     headline={t("today.noHistoryTitle")}
                     body={t("today.noHistoryBody")}
                   />
@@ -465,6 +476,7 @@ export default function TodayHome() {
               <StickyCta
                 summary={`${t("today.shiftRunning")} · ${elapsedLabel(elapsedMs, t)}`}
                 ctaLabel={t("today.continueShift")}
+                ctaEmoji="clock"
                 onCta={() => navigate(paths.run(myShift.id))}
                 secondary={
                   <button
@@ -487,6 +499,7 @@ export default function TodayHome() {
                       : t("today.allBusy")
                 }
                 ctaLabel={t("shifts.startShift")}
+                ctaEmoji="play"
                 onCta={() => navigate(paths.start)}
                 disabled={!canStart}
               />

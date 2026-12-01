@@ -242,6 +242,7 @@ export default function CloseShift() {
               ? t(isCorrection ? "shifts.resubmitting" : "shifts.submitting")
               : t(isCorrection ? "shifts.resubmitForReview" : "shifts.closeAndSend")
           }
+          ctaEmoji="upload"
           onCta={submit}
           busy={busy}
         />

@@ -1,4 +1,5 @@
 import { useStatusChange } from "../../components/motion.jsx";
+import { Emoji } from "../../components/emoji.jsx";
 import { useLanguage } from "../../state/LanguageContext.jsx";
 import { SHIFT_STATUS, PAYMENT_LABELS } from "../../lib/shiftMath";
 
@@ -46,14 +47,16 @@ export function StatusTag({ status, reopened = false }) {
         : status === SHIFT_STATUS.REJECTED
           ? "sent-back"
           : "pending";
+  // The marker is a picture of the state, so it is hidden from assistive
+  // tech and the translated label alone is what gets read.
   const marker =
     state === "approved"
-      ? "✓"
+      ? "check"
       : state === "reopened"
-        ? "↻"
+        ? "refresh"
         : state === "sent-back"
-          ? "↩"
-          : "●";
+          ? "back"
+          : "hourglass";
   const label =
     state === "approved"
       ? t("shifts.approved")
@@ -67,7 +70,7 @@ export function StatusTag({ status, reopened = false }) {
       className={`tag status-tag status-tag--${state}`}
       data-changed={changed || undefined}
     >
-      <span aria-hidden="true">{marker}</span>
+      <Emoji name={marker} animate={state === "sent-back" ? "wiggle" : ""} />
       {label}
     </span>
   );

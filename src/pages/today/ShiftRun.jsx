@@ -7,7 +7,7 @@ import { Card } from "../../components/Card.jsx";
 import StickyCta from "../../components/StickyCta.jsx";
 import Skeleton from "../../components/Skeleton.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
-import { PlusIcon, ShiftIcon } from "../../components/icons.jsx";
+import { PlusIcon } from "../../components/icons.jsx";
 import { useAuth } from "../../state/AuthContext.jsx";
 import { useStation } from "../../state/useStation.js";
 import { listShifts, readableError } from "../../lib/api";
@@ -101,7 +101,7 @@ export default function ShiftRun() {
         <ScreenHeader title={t("today.yourShift")} back="/today" />
         <div className="content">
           <Card>
-            <EmptyState icon={ShiftIcon} headline={t("shifts.notFound")} />
+            <EmptyState emoji="search" headline={t("shifts.notFound")} />
           </Card>
         </div>
       </>
@@ -249,6 +249,7 @@ export default function ShiftRun() {
             </button>
           }
           ctaLabel={t("shifts.closeShift")}
+          ctaEmoji="flag"
           onCta={() => navigate(`/today/shift/${shift.id}/close`)}
         />
       </div>

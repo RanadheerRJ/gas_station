@@ -226,7 +226,7 @@ export default function StockList() {
           <Skeleton shape="card" count={3} />
         ) : tanks.length === 0 ? (
           <EmptyState
-            icon={TankIcon}
+            emoji="tank"
             headline={t("stock.noTanks")}
             body={isOwner ? t("stock.noTanksOwner") : t("stock.noTanksStaff")}
             actionLabel={isOwner ? t("stock.addTank") : undefined}
@@ -278,7 +278,7 @@ export default function StockList() {
 
             {visibleTanks.length === 0 ? (
               <EmptyState
-                icon={TankIcon}
+                emoji="search"
                 headline={t("stock.noMatches")}
                 actionLabel={t("stock.clearFilter")}
                 onAction={() => {

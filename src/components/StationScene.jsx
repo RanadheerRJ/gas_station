@@ -9,6 +9,8 @@ import { memo } from "react";
  * / `.hero-card__scene` opacity in home.css).
  *
  * Purely decorative: hidden from assistive technology, never interactive.
+ * The clouds and the pump displays carry class hooks so styles/emoji.css can
+ * drift and blink them — slowly, and not at all under reduced motion.
  */
 const StationScene = memo(function StationScene({ className = "" }) {
   return (
@@ -20,7 +22,7 @@ const StationScene = memo(function StationScene({ className = "" }) {
       preserveAspectRatio="xMaxYMax meet"
     >
       {/* clouds */}
-      <g fill="var(--surface)" opacity="0.75">
+      <g className="scene__clouds" fill="var(--surface)" opacity="0.75">
         <ellipse cx="38" cy="22" rx="17" ry="7" />
         <ellipse cx="52" cy="17" rx="12" ry="6" />
         <ellipse cx="178" cy="12" rx="15" ry="6" />
@@ -77,6 +79,7 @@ const StationScene = memo(function StationScene({ className = "" }) {
           strokeWidth="1.4"
         />
         <rect
+          className="scene__display"
           x="90"
           y="71"
           width="14"
@@ -105,6 +108,7 @@ const StationScene = memo(function StationScene({ className = "" }) {
           strokeWidth="1.4"
         />
         <rect
+          className="scene__display scene__display--late"
           x="136"
           y="65"
           width="14"

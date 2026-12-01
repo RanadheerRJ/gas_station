@@ -1026,5 +1026,9 @@ const en = {
   "kit.steps": "Step progress",
   "kit.exportSheet": "Export sheet",
   "kit.exportOneDay": "Export one day",
+  "kit.emoji": "Emoji & motion",
+  "kit.emojiHint":
+    "The glyphs the screens use. Replay runs the celebration shown when a shift goes for review.",
+  "kit.replay": "Replay",
 };
 export default en;

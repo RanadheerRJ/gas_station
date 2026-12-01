@@ -3,13 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ScreenHeader } from "../../components/Layout.jsx";
 import { Notice } from "../../components/ui.jsx";
 import { LoadingPanels } from "../../components/motion.jsx";
-import {
-  ChevronIcon,
-  CloseIcon,
-  PlusIcon,
-  SearchIcon,
-  ShiftIcon,
-} from "../../components/icons.jsx";
+import { ChevronIcon, CloseIcon, PlusIcon, SearchIcon } from "../../components/icons.jsx";
 import { Chip, ChipRow } from "../../components/Chip.jsx";
 import Skeleton from "../../components/Skeleton.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
@@ -340,7 +334,7 @@ export default function ShiftsList() {
 
             {visible.length === 0 ? (
               <EmptyState
-                icon={ShiftIcon}
+                emoji={filtersActive ? "search" : "clock"}
                 headline={
                   filtersActive ? t("shifts.noMatchesTitle") : t("shifts.noneClosed")
                 }

@@ -170,8 +170,9 @@ describe("attendant Today: no shift running", () => {
     expect(container.textContent).toContain("No shift running");
     expect(container.textContent).toContain("nozzles free right now");
 
-    const start = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Start shift"
+    // The pill trails a decorative play glyph, so match on the words.
+    const start = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.trim().startsWith("Start shift")
     );
     expect(start).toBeTruthy();
     expect(start.disabled).toBe(false);
@@ -182,8 +183,8 @@ describe("attendant Today: no shift running", () => {
     await mountToday();
 
     expect(container.textContent).toContain("Every nozzle is in an open shift");
-    const start = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Start shift"
+    const start = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.trim().startsWith("Start shift")
     );
     expect(start.disabled).toBe(true);
   });
@@ -203,13 +204,13 @@ describe("attendant Today: shift running", () => {
       "P1 · N2"
     );
 
-    const continueButton = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Continue shift"
+    const continueButton = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.trim().startsWith("Continue shift")
     );
     expect(continueButton).toBeTruthy();
     // The one primary action is pinned, and it is not Start.
-    const start = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent.trim() === "Start shift"
+    const start = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent.trim().startsWith("Start shift")
     );
     expect(start).toBeUndefined();
   });

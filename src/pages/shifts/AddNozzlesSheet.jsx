@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Sheet from "../../components/Sheet.jsx";
+import { Notice } from "../../components/ui.jsx";
 import { LoadingPanels } from "../../components/motion.jsx";
 import { CheckIcon, PumpIcon } from "../../components/icons.jsx";
 import { useAuth } from "../../state/AuthContext.jsx";
@@ -154,7 +155,7 @@ export default function AddNozzlesSheet({ open, onClose, shift, stationId, onCha
   return (
     <Sheet open={open} onClose={onClose} title={t("shifts.addNozzleTitle")}>
       <div className="stack" style={{ gap: 14 }}>
-        {error && <div className="notice error">{error}</div>}
+        {error && <Notice kind="error">{error}</Notice>}
 
         {loading ? (
           <LoadingPanels count={1} lines={3} label={t("common.loading")} />

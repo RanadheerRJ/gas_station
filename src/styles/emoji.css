@@ -1,0 +1,593 @@
+/* ---------------- emoji ----------------
+   Emojis are the warm register next to the SVG icon set (see emoji.jsx for
+   where each is used). They are rendered in the platform's colour emoji
+   font, inline-block so they can be transformed, and sized in em so they
+   follow the text they sit in unless a placement says otherwise. */
+
+.emoji {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-family:
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla",
+    sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.12em;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.emoji--sm {
+  font-size: 0.9em;
+}
+.emoji--md {
+  font-size: 1.15em;
+}
+.emoji--lg {
+  font-size: 1.5em;
+}
+.emoji--xl {
+  font-size: 2.2em;
+}
+
+/* ---------------- emoji motion ----------------
+   Each variant is a one-shot or a slow idle, never a loop that demands
+   attention. All of them collapse to nothing under prefers-reduced-motion
+   (bottom of this file, plus the global rule in motion.css). */
+
+/* The greeting hand: waves on arrival and then rests. Hover-to-wave would
+   replay on leave as well as enter (the animation only restarts when its
+   value changes), so the mount is the one performance. */
+.emoji--wave {
+  display: inline-block;
+  transform-origin: 72% 82%;
+  animation: emoji-wave var(--duration-wave) var(--ease-out) 0.25s 1 both;
+}
+
+/* Arrives with a spring: small, overshoots by a hair, settles. */
+.emoji--pop {
+  animation: emoji-pop var(--duration-pop) var(--ease-spring) both;
+}
+
+/* Idle bob for an emoji that stands alone — an empty-state mark, the
+   celebration — slow enough to read as breathing rather than bouncing. */
+.emoji--float {
+  animation: emoji-float var(--duration-float) ease-in-out infinite;
+}
+
+/* Pop once, then keep floating. The second animation waits for the first. */
+.emoji--pop-float {
+  animation:
+    emoji-pop var(--duration-pop) var(--ease-spring) both,
+    emoji-float var(--duration-float) ease-in-out var(--duration-pop) infinite;
+}
+
+/* A small indignant wiggle for the "needs work" glyph. */
+.emoji--wiggle {
+  animation: emoji-wiggle 600ms var(--ease-out) 1 both;
+}
+
+/* Breathing opacity for a standing alert (the offline bar) — the same
+   pulse the old live dot had, on the glyph that replaced it. */
+.emoji--pulse {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes emoji-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  45% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes emoji-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes emoji-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes emoji-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+/* ---------------- placement ----------------
+   Each placement sets the size and the gap, so call sites never pass a
+   size and the same glyph is the same size everywhere it appears in that
+   role. */
+
+/* Section headings: the emoji leads the words and sits on the baseline. */
+.section-label h2 .emoji,
+.kit__section h2 .emoji {
+  font-size: 1.15em;
+  margin-right: 6px;
+  vertical-align: -0.14em;
+}
+
+/* Screen titles (the greeting). */
+.screen-head h1 .emoji {
+  font-size: 1.05em;
+  margin-right: 8px;
+  vertical-align: -0.1em;
+}
+
+/* The pastel icon squares of the quick-action and service tiles. */
+.quick-tile__icon .emoji,
+.service-tile__icon .emoji,
+.buddy-service__icon .emoji,
+.more-tile__icon .emoji {
+  font-size: 24px;
+  vertical-align: 0;
+}
+
+/* Tile hover: the glyph in the square wiggles to answer the pointer. */
+@media (hover: hover) {
+  .quick-tile:hover .quick-tile__icon .emoji,
+  .service-tile:hover .service-tile__icon .emoji {
+    animation: emoji-wiggle 600ms var(--ease-out) 1 both;
+  }
+}
+
+/* Notices: the kind's glyph leads the sentence. The notice becomes a row —
+   glyph, text, dismiss — so a long sentence wraps under itself rather than
+   under the glyph, and a block child (the close-shift problem list) stays
+   inside the text column. */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.notice > span:not(.notice__emoji) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.notice > .quiet {
+  flex: 0 0 auto;
+}
+.notice__emoji {
+  font-size: 1.05em;
+  margin-top: 1px;
+  vertical-align: 0;
+}
+
+/* Status tags: the marker glyph. The tag's text is 11px, so the glyph is
+   given an absolute size — at 0.95em it would be a speck. */
+.status-tag .emoji {
+  font-size: 12px;
+  margin-right: 4px;
+  vertical-align: -0.12em;
+}
+
+/* The checkout pill: the action's glyph trails the label. */
+.cta__emoji {
+  font-size: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+}
+
+/* Empty states: a big mark in the soft square, bobbing gently. */
+.empty-state__icon--emoji .emoji {
+  font-size: 30px;
+  vertical-align: 0;
+}
+
+/* Cards that announce a state: the sent / sent-back moments. */
+.sent-card__icon .emoji,
+.sentback-card__icon .emoji,
+.shift-empty__icon .emoji {
+  font-size: 22px;
+  vertical-align: 0;
+}
+
+/* Identity and balance chrome on the launcher. */
+.buddy-id__icon .emoji {
+  font-size: 24px;
+  vertical-align: 0;
+}
+.buddy-balance__chip .emoji {
+  font-size: 18px;
+  vertical-align: 0;
+}
+.buddy-balance__label .emoji {
+  font-size: 1.05em;
+  margin-right: 6px;
+  vertical-align: -0.12em;
+}
+
+/* Connection and install banners. */
+.conn-banner .emoji,
+.install-bar .emoji {
+  font-size: 1em;
+  margin-right: 8px;
+  vertical-align: -0.12em;
+}
+
+/* Login: the welcome wave and the lock on the PIN. */
+.login__welcome .emoji {
+  font-size: 1.1em;
+  margin-right: 6px;
+  vertical-align: -0.12em;
+}
+.login-pin__label .emoji {
+  font-size: 0.95em;
+  margin-right: 6px;
+  vertical-align: -0.1em;
+}
+
+/* ---------------- celebration ----------------
+   A relative anchor the burst is positioned against. The pieces escape
+   the anchor — nothing here clips — so a card's icon square can host the
+   burst and let it fall over the card. */
+
+.celebrate {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.celebrate__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.celebrate__piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--csize);
+  height: var(--csize);
+  border-radius: 2px;
+  background: var(--tone);
+  opacity: 0;
+  animation: confetti var(--cfall) var(--ease-out) var(--cdelay) both;
+  will-change: transform, opacity;
+}
+
+.celebrate__piece--strip {
+  width: calc(var(--csize) * 1.7);
+  height: calc(var(--csize) * 0.45);
+}
+.celebrate__piece--dot {
+  border-radius: 50%;
+}
+.celebrate__piece--square {
+  border-radius: 1px;
+}
+
+.celebrate__piece--accent {
+  --tone: var(--accent);
+}
+.celebrate__piece--in {
+  --tone: var(--money-in);
+}
+.celebrate__piece--out {
+  --tone: var(--petrav-nozzle);
+}
+.celebrate__piece--credit {
+  --tone: var(--money-credit);
+}
+.celebrate__piece--cng {
+  --tone: var(--fuel-cng);
+}
+
+/* Up and out first, then down and away, spinning as it falls. --cx spreads
+   the pieces left and right; --cspin and --cfall vary per piece in JS. */
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--cx) * 0.55), calc(-50% - 36px)) scale(1)
+      rotate(calc(var(--cspin) * 0.3));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--cx)), calc(-50% + 54px)) scale(0.9)
+      rotate(var(--cspin));
+  }
+}
+
+/* ---------------- navigation life ----------------
+   The active tab's glyph lands with a small bounce, the way a delivery app
+   tab bar acknowledges the tap. It runs when the active class arrives, so
+   it plays once per navigation, not on a loop. */
+
+.tab.active .tab__glyph {
+  animation: tab-land var(--duration-slow) var(--ease-spring) both;
+}
+
+@keyframes tab-land {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The centre Start-shift pill: lifts toward the thumb on hover. */
+@media (hover: hover) {
+  .tabbar__fab:hover .tabbar__fab-circle {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--fab-shadow),
+      0 0 0 6px var(--accent-soft);
+  }
+}
+
+/* ---------------- surfaces answer the pointer ----------------
+   Static cards lift a hairline on hover and settle back on press, matching
+   the pressable card. Gated on a real hover capability so touch devices
+   never get a stuck hover state.
+
+   The lift uses the `translate` property rather than `transform`: a card
+   that is a direct child of .content carries the settle-in animation with
+   fill-mode both, whose final `transform: none` would otherwise win over a
+   hover transform forever. `translate` is a separate property and is not
+   touched by that animation. */
+
+@media (hover: hover) {
+  /* No border-colour change here: the sent and sent-back cards carry their
+     meaning in a coloured border that a hover must not grey out. */
+  .card:hover:not(.card--pressable):not(:active) {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-md);
+  }
+  .quick-tile:hover:not(:active),
+  .service-tile:hover:not(:active) {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-md);
+  }
+  .quick-tile:hover:not(:active) .quick-tile__icon {
+    transform: scale(1.06);
+  }
+}
+
+/* The full list, because a later `transition` shorthand replaces the one
+   motion.css gives .card rather than adding to it. */
+.card,
+.quick-tile,
+.service-tile {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-instant) var(--ease-out),
+    translate var(--duration-base) var(--ease-out);
+}
+
+.quick-tile__icon,
+.service-tile__icon {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* ---------------- the checkout pill sheen ----------------
+   A single diagonal highlight sweeps the primary pill on hover — the one
+   button on the screen gets the one flourish. Purely decorative, so it is
+   the first thing reduced-motion drops. */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 32%, var(--sheen) 50%, transparent 68%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .cta:hover:not(:disabled)::after {
+    animation: cta-sheen 720ms var(--ease-out) 1 both;
+  }
+}
+
+@keyframes cta-sheen {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+
+/* ---------------- step progress ----------------
+   A dot that fills pops once as it turns green, so completing a step is
+   felt in the bar as well as seen in the summary. */
+
+.step-progress__dot-inner {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.step-progress__dot[data-state="done"] .step-progress__dot-inner {
+  animation: step-pop var(--duration-pop) var(--ease-spring) both;
+}
+
+@keyframes step-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------------- the forecourt breathes ----------------
+   StationScene's clouds drift a few pixels and the pump displays blink,
+   slowly, so the hero card is a scene rather than a sticker. Decorative
+   by definition (the SVG is aria-hidden) and dropped under reduced motion. */
+
+.scene__clouds {
+  animation: scene-drift 16s ease-in-out infinite alternate;
+}
+
+.scene__display {
+  animation: scene-blink 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The second pump blinks out of phase with the first, as real ones do. */
+.scene__display--late {
+  animation-delay: 1.3s;
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes scene-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Theme toggle: the sun and moon turn over as they swap. */
+.login__tool svg,
+.theme-toggle svg {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.login__tool:hover svg,
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
+}
+
+/* ---------------- reduced motion ----------------
+   Same contract as motion.css: no movement, no loops, no confetti. The
+   emojis stay exactly where they are, just still. */
+
+@media (prefers-reduced-motion: reduce) {
+  .emoji--wave,
+  .emoji--pop,
+  .emoji--float,
+  .emoji--pop-float,
+  .emoji--wiggle,
+  .emoji--pulse,
+  .celebrate__piece,
+  .tab.active .tab__glyph,
+  .step-progress__dot[data-state="done"] .step-progress__dot-inner,
+  .scene__clouds,
+  .scene__display {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* The sheen is only ever a sweep; parked at rest it would be a static
+     highlight on every pill, so it is removed outright. */
+  .cta::after {
+    display: none;
+  }
+
+  .celebrate__burst {
+    display: none;
+  }
+}
+
+/* ---------------- component kit ----------------
+   Dev-only preview rows: the glyph set at a glance and the celebration
+   beside the sentence it accompanies on the Today screen. */
+
+.kit__emoji-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--hairline-strong);
+}
+
+.kit__celebrate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+.kit__celebrate .celebrate {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--money-in-action);
+  font-size: 22px;
+}
+.kit__celebrate p {
+  margin: 2px 0 0;
+}

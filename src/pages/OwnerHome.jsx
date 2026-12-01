@@ -14,7 +14,6 @@ import {
   LedgerIcon,
   PeopleIcon,
   PlusIcon,
-  PumpIcon,
   RateIcon,
   RefreshIcon,
   ShiftIcon,
@@ -192,7 +191,7 @@ export default function OwnerHome() {
         ) : stations.length === 0 ? (
           <Card>
             <EmptyState
-              icon={PumpIcon}
+              emoji="station"
               headline={t("owner.noStations")}
               actionLabel={t("owner.addStation")}
               onAction={() => setShowAdd(true)}

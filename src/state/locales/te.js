@@ -1012,5 +1012,9 @@ const te = {
   "kit.steps": "దశ పురోగతి",
   "kit.exportSheet": "ఎగుమతి షీట్",
   "kit.exportOneDay": "ఒక రోజు ఎగుమతి",
+  "kit.emoji": "ఇమోజీ & మోషన్",
+  "kit.emojiHint":
+    "స్క్రీన్‌లలో వాడే ఇమోజీలు. Replay నొక్కితే షిఫ్ట్ సమీక్షకు పంపినప్పుడు వచ్చే వేడుక మళ్ళీ కనిపిస్తుంది.",
+  "kit.replay": "మళ్ళీ చూడండి",
 };
 export default te;
